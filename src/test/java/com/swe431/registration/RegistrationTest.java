@@ -56,6 +56,19 @@ class RegistrationTest {
         assertFalse(Validator.isValidCourseCode("cs101"));
     }
 
+    // 1 letter and 5 letters are just below and just above the allowed 2 to 4 letters, so both are invalid.
+    @ParameterizedTest
+    @ValueSource(strings = {"C101", "ABCDE101"})
+    void invalidCourseCodeLetterCount(String code) {
+        assertFalse(Validator.isValidCourseCode(code));
+    }
+
+    // 4 letters is the upper boundary of the allowed 2 to 4 letters, so it is valid.
+    @Test
+    void validCourseCodeWithFourLetters() {
+        assertTrue(Validator.isValidCourseCode("ABCD101"));
+    }
+
     // A well-formed student ID that was never added does not exist.
     @Test
     void unknownStudentIsNotFound() {
