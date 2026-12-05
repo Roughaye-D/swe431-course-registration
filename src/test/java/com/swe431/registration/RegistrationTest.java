@@ -240,4 +240,12 @@ class RegistrationTest {
         assertEquals(Optional.empty(), system.promoteNext("CS101"));
         assertEquals(1, system.getAvailableSeats("CS101"));
     }
+
+    // The course is still full, so promoting does nothing: nobody moves up and the queue is unchanged.
+    @Test
+    void fullCourseDoesNotPromoteAnyone() {
+        fillCourseAndQueueTwo();
+        assertEquals(Optional.empty(), system.promoteNext("CS101"));
+        assertEquals(List.of("222222222", "333333333"), system.getWaitlist("CS101"));
+    }
 }
