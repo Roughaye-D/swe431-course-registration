@@ -14,12 +14,18 @@ public class RegistrationSystem {
         if (!Validator.isValidStudentId(student.getId())) {
             throw new InvalidInputException("Invalid student ID: " + student.getId());
         }
+        if (students.containsKey(student.getId())) {
+            throw new InvalidInputException("Student already exists: " + student.getId());
+        }
         students.put(student.getId(), student);
     }
 
     public void addCourse(Course course) {
         if (!Validator.isValidCourseCode(course.getCode())) {
             throw new InvalidInputException("Invalid course code: " + course.getCode());
+        }
+        if (courses.containsKey(course.getCode())) {
+            throw new InvalidInputException("Course already exists: " + course.getCode());
         }
         courses.put(course.getCode(), course);
     }
