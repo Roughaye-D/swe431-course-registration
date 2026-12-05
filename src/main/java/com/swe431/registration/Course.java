@@ -18,7 +18,6 @@ public class Course {
     }
 
     public String getCode() { return code; }
-    public int getCapacity() { return capacity; }
     public Set<String> getPrerequisites() { return prerequisites; }
     public int getEnrolledCount() { return enrolledCount; }
     public int getAvailableSeats() { return capacity - enrolledCount; }
