@@ -30,8 +30,7 @@ public class RegistrationSystem {
         courses.put(course.getCode(), course);
     }
 
-    // Check order: format (BR01, BR02), existence (BR03), active (BR04),
-    // prerequisites (BR05), duplicate (BR06), seat available (BR07-BR09)
+    // Check order: format, active, prerequisites, duplicate, seat available
     public EnrollmentResult enroll(String studentId, String courseCode) {
         if (!Validator.isValidStudentId(studentId)) {
             throw new InvalidInputException("Invalid student ID: " + studentId);
@@ -66,7 +65,6 @@ public class RegistrationSystem {
         return EnrollmentResult.WAITLISTED;
     }
 
-    // BR10, BR11
     public void withdraw(String studentId, String courseCode) {
         if (!Validator.isValidStudentId(studentId)) {
             throw new InvalidInputException("Invalid student ID: " + studentId);
@@ -85,23 +83,19 @@ public class RegistrationSystem {
         promoteNext(courseCode);
     }
 
-    // BR12-BR15: returns the promoted student id, or empty if nobody was promoted
+    // Promotes the first student on the waitlist if a seat is free.
+    // Returns the promoted student id, or empty if nobody was promoted.
     public Optional<String> promoteNext(String courseCode) {
         Course course = findCourse(courseCode);
-        if (course.isFull()) {
+        List<String> waiting = course.getWaitlist();
+        if (course.isFull() || waiting.isEmpty()) {
             return Optional.empty();
         }
-        for (String id : course.getWaitlist()) {
-            Student student = students.get(id);
-            if (student.getStatus() == StudentStatus.ACTIVE
-                    && student.getCompletedCourses().containsAll(course.getPrerequisites())) {
-                course.removeFromWaitlist(id);
-                course.increaseEnrolled();
-                enrollments.get(key(id, courseCode)).setStatus(EnrollmentStatus.ENROLLED);
-                return Optional.of(id);
-            }
-        }
-        return Optional.empty();
+        String id = waiting.get(0);
+        course.removeFromWaitlist(id);
+        course.increaseEnrolled();
+        enrollments.get(key(id, courseCode)).setStatus(EnrollmentStatus.ENROLLED);
+        return Optional.of(id);
     }
 
     public Optional<EnrollmentStatus> getEnrollmentStatus(String studentId, String courseCode) {
