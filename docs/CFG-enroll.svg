@@ -1,0 +1,154 @@
+<svg width="780pt" height="710pt"
+ viewBox="0.00 0.00 779.50 710.25" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 706.25)">
+<title>enroll</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-706.25 775.5,-706.25 775.5,4 -4,4"/>
+<g id="node1" class="node">
+<title>n1</title>
+<path fill="none" stroke="black" d="M196,-702.25C196,-702.25 62,-702.25 62,-702.25 56,-702.25 50,-696.25 50,-690.25 50,-690.25 50,-670.25 50,-670.25 50,-664.25 56,-658.25 62,-658.25 62,-658.25 196,-658.25 196,-658.25 202,-658.25 208,-664.25 208,-670.25 208,-670.25 208,-690.25 208,-690.25 208,-696.25 202,-702.25 196,-702.25"/>
+<text text-anchor="middle" x="129" y="-689.45" font-family="Helvetica,sans-Serif" font-size="11.00">1</text>
+<text text-anchor="middle" x="129" y="-677.45" font-family="Helvetica,sans-Serif" font-size="11.00">check ID and code format</text>
+<text text-anchor="middle" x="129" y="-665.45" font-family="Helvetica,sans-Serif" font-size="11.00">find student and course</text>
+</g>
+<g id="node2" class="node">
+<title>n2</title>
+<polygon fill="none" stroke="black" points="129,-625.25 0,-593.25 129,-561.25 258,-593.25 129,-625.25"/>
+<text text-anchor="middle" x="129" y="-596.45" font-family="Helvetica,sans-Serif" font-size="11.00">2 &#160;D1</text>
+<text text-anchor="middle" x="129" y="-584.45" font-family="Helvetica,sans-Serif" font-size="11.00">student not ACTIVE?</text>
+</g>
+<g id="edge1" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="black" d="M129,-658.24C129,-651.34 129,-643.41 129,-635.53"/>
+<polygon fill="black" stroke="black" points="132.5,-635.3 129,-625.3 125.5,-635.3 132.5,-635.3"/>
+</g>
+<g id="node3" class="node">
+<title>n3</title>
+<path fill="none" stroke="black" d="M169.5,-438.25C169.5,-438.25 30.5,-438.25 30.5,-438.25 24.5,-438.25 18.5,-432.25 18.5,-426.25 18.5,-426.25 18.5,-414.25 18.5,-414.25 18.5,-408.25 24.5,-402.25 30.5,-402.25 30.5,-402.25 169.5,-402.25 169.5,-402.25 175.5,-402.25 181.5,-408.25 181.5,-414.25 181.5,-414.25 181.5,-426.25 181.5,-426.25 181.5,-432.25 175.5,-438.25 169.5,-438.25"/>
+<text text-anchor="middle" x="100" y="-423.45" font-family="Helvetica,sans-Serif" font-size="11.00">3</text>
+<text text-anchor="middle" x="100" y="-411.45" font-family="Helvetica,sans-Serif" font-size="11.00">return REJECTED_INACTIVE</text>
+</g>
+<g id="edge2" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="black" d="M123.95,-562.47C118.52,-530.46 109.96,-479.99 104.68,-448.85"/>
+<polygon fill="black" stroke="black" points="108.08,-447.98 102.96,-438.7 101.18,-449.15 108.08,-447.98"/>
+<text text-anchor="middle" x="130" y="-537.25" font-family="Helvetica,sans-Serif" font-size="10.00">yes</text>
+</g>
+<g id="node4" class="node">
+<title>n4</title>
+<polygon fill="none" stroke="black" points="295,-518.25 155,-486.25 295,-454.25 435,-486.25 295,-518.25"/>
+<text text-anchor="middle" x="295" y="-489.45" font-family="Helvetica,sans-Serif" font-size="11.00">4 &#160;D2</text>
+<text text-anchor="middle" x="295" y="-477.45" font-family="Helvetica,sans-Serif" font-size="11.00">prerequisites missing?</text>
+</g>
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n4</title>
+<path fill="none" stroke="black" d="M164.2,-569.99C189.37,-554.07 223.42,-532.53 250.47,-515.42"/>
+<polygon fill="black" stroke="black" points="252.41,-518.34 258.99,-510.03 248.66,-512.42 252.41,-518.34"/>
+<text text-anchor="middle" x="222.5" y="-537.25" font-family="Helvetica,sans-Serif" font-size="10.00">no</text>
+</g>
+<g id="node11" class="node">
+<title>n11</title>
+<ellipse fill="none" stroke="black" cx="297" cy="-22.63" rx="27" ry="22.76"/>
+<text text-anchor="middle" x="297" y="-25.83" font-family="Helvetica,sans-Serif" font-size="11.00">11</text>
+<text text-anchor="middle" x="297" y="-13.83" font-family="Helvetica,sans-Serif" font-size="11.00">exit</text>
+</g>
+<g id="edge10" class="edge">
+<title>n3&#45;&gt;n11</title>
+<path fill="none" stroke="black" d="M100,-402.01C100,-377.12 100,-329.65 100,-289.25 100,-289.25 100,-289.25 100,-99.25 100,-65.28 203.39,-40.84 260.37,-29.95"/>
+<polygon fill="black" stroke="black" points="261.24,-33.35 270.43,-28.08 259.96,-26.47 261.24,-33.35"/>
+</g>
+<g id="node5" class="node">
+<title>n5</title>
+<path fill="none" stroke="black" d="M310,-306.25C310,-306.25 136,-306.25 136,-306.25 130,-306.25 124,-300.25 124,-294.25 124,-294.25 124,-282.25 124,-282.25 124,-276.25 130,-270.25 136,-270.25 136,-270.25 310,-270.25 310,-270.25 316,-270.25 322,-276.25 322,-282.25 322,-282.25 322,-294.25 322,-294.25 322,-300.25 316,-306.25 310,-306.25"/>
+<text text-anchor="middle" x="223" y="-291.45" font-family="Helvetica,sans-Serif" font-size="11.00">5</text>
+<text text-anchor="middle" x="223" y="-279.45" font-family="Helvetica,sans-Serif" font-size="11.00">return REJECTED_PREREQUISITES</text>
+</g>
+<g id="edge4" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="black" d="M284.38,-456.33C270.47,-418.47 246.28,-352.62 232.79,-315.91"/>
+<polygon fill="black" stroke="black" points="236.02,-314.56 229.29,-306.38 229.45,-316.97 236.02,-314.56"/>
+<text text-anchor="middle" x="285" y="-417.75" font-family="Helvetica,sans-Serif" font-size="10.00">yes</text>
+</g>
+<g id="node6" class="node">
+<title>n6</title>
+<polygon fill="none" stroke="black" points="402,-386.25 278,-354.25 402,-322.25 526,-354.25 402,-386.25"/>
+<text text-anchor="middle" x="402" y="-357.45" font-family="Helvetica,sans-Serif" font-size="11.00">6 &#160;D3</text>
+<text text-anchor="middle" x="402" y="-345.45" font-family="Helvetica,sans-Serif" font-size="11.00">already registered?</text>
+</g>
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n6</title>
+<path fill="none" stroke="black" d="M316.65,-458.95C333.3,-438.73 356.4,-410.65 374.38,-388.82"/>
+<polygon fill="black" stroke="black" points="377.09,-391.02 380.74,-381.08 371.69,-386.58 377.09,-391.02"/>
+<text text-anchor="middle" x="367.5" y="-417.75" font-family="Helvetica,sans-Serif" font-size="10.00">no</text>
+</g>
+<g id="edge11" class="edge">
+<title>n5&#45;&gt;n11</title>
+<path fill="none" stroke="black" d="M224.17,-269.95C226.41,-241.84 232.34,-184.71 246,-138.25 254.87,-108.08 269.95,-75.49 281.42,-52.79"/>
+<polygon fill="black" stroke="black" points="284.63,-54.21 286.09,-43.71 278.41,-51.01 284.63,-54.21"/>
+</g>
+<g id="node7" class="node">
+<title>n7</title>
+<path fill="none" stroke="black" d="M423.5,-174.25C423.5,-174.25 274.5,-174.25 274.5,-174.25 268.5,-174.25 262.5,-168.25 262.5,-162.25 262.5,-162.25 262.5,-150.25 262.5,-150.25 262.5,-144.25 268.5,-138.25 274.5,-138.25 274.5,-138.25 423.5,-138.25 423.5,-138.25 429.5,-138.25 435.5,-144.25 435.5,-150.25 435.5,-150.25 435.5,-162.25 435.5,-162.25 435.5,-168.25 429.5,-174.25 423.5,-174.25"/>
+<text text-anchor="middle" x="349" y="-159.45" font-family="Helvetica,sans-Serif" font-size="11.00">7</text>
+<text text-anchor="middle" x="349" y="-147.45" font-family="Helvetica,sans-Serif" font-size="11.00">return REJECTED_DUPLICATE</text>
+</g>
+<g id="edge6" class="edge">
+<title>n6&#45;&gt;n7</title>
+<path fill="none" stroke="black" d="M394.07,-323.91C383.84,-286.1 366.21,-220.89 356.3,-184.26"/>
+<polygon fill="black" stroke="black" points="359.6,-183.04 353.61,-174.3 352.84,-184.86 359.6,-183.04"/>
+<text text-anchor="middle" x="397" y="-285.75" font-family="Helvetica,sans-Serif" font-size="10.00">yes</text>
+</g>
+<g id="node8" class="node">
+<title>n8</title>
+<polygon fill="none" stroke="black" points="564,-254.25 418,-222.25 564,-190.25 710,-222.25 564,-254.25"/>
+<text text-anchor="middle" x="564" y="-225.45" font-family="Helvetica,sans-Serif" font-size="11.00">8 &#160;D4</text>
+<text text-anchor="middle" x="564" y="-213.45" font-family="Helvetica,sans-Serif" font-size="11.00">course has a free seat?</text>
+</g>
+<g id="edge7" class="edge">
+<title>n6&#45;&gt;n8</title>
+<path fill="none" stroke="black" d="M431.34,-329.71C457.76,-308.51 496.76,-277.21 525.65,-254.03"/>
+<polygon fill="black" stroke="black" points="527.9,-256.71 533.51,-247.73 523.52,-251.25 527.9,-256.71"/>
+<text text-anchor="middle" x="508.5" y="-285.75" font-family="Helvetica,sans-Serif" font-size="10.00">no</text>
+</g>
+<g id="edge12" class="edge">
+<title>n7&#45;&gt;n11</title>
+<path fill="none" stroke="black" d="M340.99,-138.22C338.67,-133.12 336.17,-127.49 334,-122.25 324.64,-99.67 314.97,-73.77 307.86,-54.18"/>
+<polygon fill="black" stroke="black" points="311.07,-52.79 304.39,-44.57 304.49,-55.16 311.07,-52.79"/>
+</g>
+<g id="node9" class="node">
+<title>n9</title>
+<path fill="none" stroke="black" d="M516,-122.25C516,-122.25 364,-122.25 364,-122.25 358,-122.25 352,-116.25 352,-110.25 352,-110.25 352,-90.25 352,-90.25 352,-84.25 358,-78.25 364,-78.25 364,-78.25 516,-78.25 516,-78.25 522,-78.25 528,-84.25 528,-90.25 528,-90.25 528,-110.25 528,-110.25 528,-116.25 522,-122.25 516,-122.25"/>
+<text text-anchor="middle" x="440" y="-109.45" font-family="Helvetica,sans-Serif" font-size="11.00">9</text>
+<text text-anchor="middle" x="440" y="-97.45" font-family="Helvetica,sans-Serif" font-size="11.00">count + 1, record ENROLLED</text>
+<text text-anchor="middle" x="440" y="-85.45" font-family="Helvetica,sans-Serif" font-size="11.00">return ENROLLED</text>
+</g>
+<g id="edge8" class="edge">
+<title>n8&#45;&gt;n9</title>
+<path fill="none" stroke="black" d="M537.7,-195.81C517.57,-176.32 489.81,-149.46 469.03,-129.35"/>
+<polygon fill="black" stroke="black" points="471.33,-126.71 461.71,-122.27 466.47,-131.74 471.33,-126.71"/>
+<text text-anchor="middle" x="522" y="-153.75" font-family="Helvetica,sans-Serif" font-size="10.00">yes</text>
+</g>
+<g id="node10" class="node">
+<title>n10</title>
+<path fill="none" stroke="black" d="M759.5,-122.25C759.5,-122.25 576.5,-122.25 576.5,-122.25 570.5,-122.25 564.5,-116.25 564.5,-110.25 564.5,-110.25 564.5,-90.25 564.5,-90.25 564.5,-84.25 570.5,-78.25 576.5,-78.25 576.5,-78.25 759.5,-78.25 759.5,-78.25 765.5,-78.25 771.5,-84.25 771.5,-90.25 771.5,-90.25 771.5,-110.25 771.5,-110.25 771.5,-116.25 765.5,-122.25 759.5,-122.25"/>
+<text text-anchor="middle" x="668" y="-109.45" font-family="Helvetica,sans-Serif" font-size="11.00">10</text>
+<text text-anchor="middle" x="668" y="-97.45" font-family="Helvetica,sans-Serif" font-size="11.00">add to waitlist, record WAITLISTED</text>
+<text text-anchor="middle" x="668" y="-85.45" font-family="Helvetica,sans-Serif" font-size="11.00">return WAITLISTED</text>
+</g>
+<g id="edge9" class="edge">
+<title>n8&#45;&gt;n10</title>
+<path fill="none" stroke="black" d="M586.82,-194.92C603.43,-175.76 625.91,-149.82 643,-130.1"/>
+<polygon fill="black" stroke="black" points="645.82,-132.19 649.73,-122.34 640.53,-127.6 645.82,-132.19"/>
+<text text-anchor="middle" x="640.5" y="-153.75" font-family="Helvetica,sans-Serif" font-size="10.00">no</text>
+</g>
+<g id="edge13" class="edge">
+<title>n9&#45;&gt;n11</title>
+<path fill="none" stroke="black" d="M400.17,-78.19C377.42,-66.16 349.31,-51.29 328.18,-40.12"/>
+<polygon fill="black" stroke="black" points="329.78,-37 319.3,-35.42 326.5,-43.19 329.78,-37"/>
+</g>
+<g id="edge14" class="edge">
+<title>n10&#45;&gt;n11</title>
+<path fill="none" stroke="black" d="M564.66,-78.19C487.27,-62.41 385.98,-41.76 332.94,-30.95"/>
+<polygon fill="black" stroke="black" points="333.5,-27.5 323,-28.93 332.1,-34.35 333.5,-27.5"/>
+</g>
+</g>
+</svg>
