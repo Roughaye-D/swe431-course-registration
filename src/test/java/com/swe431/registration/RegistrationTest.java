@@ -70,6 +70,15 @@ class RegistrationTest {
         assertThrows(NotFoundException.class, () -> system.enroll("111111111", "MATH999"));
     }
 
+    // Adding the same student ID or the same course code a second time is refused.
+    @Test
+    void duplicateStudentOrCourseIsRefused() {
+        addStudent("111111111");
+        addCourse("CS101", 5);
+        assertThrows(InvalidInputException.class, () -> addStudent("111111111"));
+        assertThrows(InvalidInputException.class, () -> addCourse("CS101", 5));
+    }
+
     // ---------------- Member 2 (Elif): enrollment eligibility and prerequisites ----------------
 
     // An active student enrolling in a course without prerequisites is accepted.
