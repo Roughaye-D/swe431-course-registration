@@ -86,35 +86,35 @@ class RegistrationTest {
         assertEquals(Optional.empty(), system.getEnrollmentStatus("111111111", "CS101"));
     }
 
-    // A student who completed the prerequisite can enroll in the course that needs it.
+    // Boundary: with two prerequisites, completing exactly both is enough.
     @Test
-    void studentWithPrerequisiteIsEnrolled() {
-        system.addCourse(new Course("CS201", 5, Set.of("CS101")));
-        system.addStudent(new Student("111111111", StudentStatus.ACTIVE, Set.of("CS101")));
+    void studentWithAllPrerequisitesIsEnrolled() {
+        system.addCourse(new Course("CS201", 5, Set.of("CS101", "MATH101")));
+        system.addStudent(new Student("111111111", StudentStatus.ACTIVE, Set.of("CS101", "MATH101")));
         assertEquals(EnrollmentResult.ENROLLED, system.enroll("111111111", "CS201"));
     }
 
-    // A student who did not complete the prerequisite is rejected.
+    // Boundary: completing one of the two prerequisites is one short of all, so the student is rejected.
     @Test
-    void studentWithoutPrerequisiteIsRejected() {
-        system.addCourse(new Course("CS201", 5, Set.of("CS101")));
-        addStudent("111111111");
+    void studentMissingOnePrerequisiteIsRejected() {
+        system.addCourse(new Course("CS201", 5, Set.of("CS101", "MATH101")));
+        system.addStudent(new Student("111111111", StudentStatus.ACTIVE, Set.of("CS101")));
         assertEquals(EnrollmentResult.REJECTED_PREREQUISITES, system.enroll("111111111", "CS201"));
         assertEquals(0, system.getEnrolledCount("CS201"));
     }
 
     // ---------------- Member 3 (Rayan): course capacity and duplicate enrollment ----------------
 
-    // A free seat means the student is enrolled and the seat count goes down.
+    // Boundary: the last free seat (capacity 1) still enrolls the student, and no seat is left.
     @Test
-    void freeSeatEnrollsStudent() {
-        addCourse("CS101", 2);
+    void lastFreeSeatEnrollsStudent() {
+        addCourse("CS101", 1);
         addStudent("111111111");
         assertEquals(EnrollmentResult.ENROLLED, system.enroll("111111111", "CS101"));
-        assertEquals(1, system.getAvailableSeats("CS101"));
+        assertEquals(0, system.getAvailableSeats("CS101"));
     }
 
-    // Boundary: with capacity 1, the second student finds the course full and goes to the waitlist.
+    // Boundary: one more than the capacity. With capacity 1, the second student finds the course full and goes to the waitlist.
     @Test
     void fullCourseSendsStudentToWaitlist() {
         addCourse("CS101", 1);
