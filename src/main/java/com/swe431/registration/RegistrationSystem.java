@@ -11,10 +11,16 @@ public class RegistrationSystem {
     private final Map<String, Enrollment> enrollments = new HashMap<>();   // key: studentId + ":" + courseCode
 
     public void addStudent(Student student) {
+        if (!Validator.isValidStudentId(student.getId())) {
+            throw new InvalidInputException("Invalid student ID: " + student.getId());
+        }
         students.put(student.getId(), student);
     }
 
     public void addCourse(Course course) {
+        if (!Validator.isValidCourseCode(course.getCode())) {
+            throw new InvalidInputException("Invalid course code: " + course.getCode());
+        }
         courses.put(course.getCode(), course);
     }
 
@@ -56,6 +62,12 @@ public class RegistrationSystem {
 
     // BR10, BR11
     public void withdraw(String studentId, String courseCode) {
+        if (!Validator.isValidStudentId(studentId)) {
+            throw new InvalidInputException("Invalid student ID: " + studentId);
+        }
+        if (!Validator.isValidCourseCode(courseCode)) {
+            throw new InvalidInputException("Invalid course code: " + courseCode);
+        }
         findStudent(studentId);
         Course course = findCourse(courseCode);
         Enrollment enrollment = enrollments.get(key(studentId, courseCode));
