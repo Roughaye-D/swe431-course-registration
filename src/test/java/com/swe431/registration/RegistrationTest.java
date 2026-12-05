@@ -8,6 +8,7 @@ import java.util.Set;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.NullSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 class RegistrationTest {
@@ -35,7 +36,9 @@ class RegistrationTest {
     }
 
     // 8 digits and 10 digits are the boundaries just below and just above 9, so both are invalid.
+    // A missing value (null) is not a 9-digit ID either, so it is invalid too.
     @ParameterizedTest
+    @NullSource
     @ValueSource(strings = {"12345678", "1234567890"})
     void invalidStudentIdLength(String id) {
         assertFalse(Validator.isValidStudentId(id));
