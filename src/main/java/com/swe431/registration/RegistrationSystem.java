@@ -11,9 +11,7 @@ public class RegistrationSystem {
     private final Map<String, Enrollment> enrollments = new HashMap<>();   // key: studentId + ":" + courseCode
 
     public void addStudent(Student student) {
-        if (!Validator.isValidStudentId(student.getId())) {
-            throw new InvalidInputException("Invalid student ID: " + student.getId());
-        }
+        checkStudentId(student.getId());
         if (students.containsKey(student.getId())) {
             throw new InvalidInputException("Student already exists: " + student.getId());
         }
@@ -21,31 +19,19 @@ public class RegistrationSystem {
     }
 
     public void addCourse(Course course) {
-        if (!Validator.isValidCourseCode(course.getCode())) {
-            throw new InvalidInputException("Invalid course code: " + course.getCode());
-        }
+        checkCourseCode(course.getCode());
         if (courses.containsKey(course.getCode())) {
             throw new InvalidInputException("Course already exists: " + course.getCode());
         }
         courses.put(course.getCode(), course);
     }
 
-    // Check order: format, active, prerequisites, duplicate, seat available
+    // Check order: format, existence, active, prerequisites, duplicate, seat available
     public EnrollmentResult enroll(String studentId, String courseCode) {
-        if (!Validator.isValidStudentId(studentId)) {
-            throw new InvalidInputException("Invalid student ID: " + studentId);
-        }
-        if (!Validator.isValidCourseCode(courseCode)) {
-            throw new InvalidInputException("Invalid course code: " + courseCode);
-        }
-        Student student = students.get(studentId);
-        if (student == null) {
-            throw new NotFoundException("Student not found: " + studentId);
-        }
-        Course course = courses.get(courseCode);
-        if (course == null) {
-            throw new NotFoundException("Course not found: " + courseCode);
-        }
+        checkStudentId(studentId);
+        checkCourseCode(courseCode);
+        Student student = findStudent(studentId);
+        Course course = findCourse(courseCode);
         if (student.getStatus() != StudentStatus.ACTIVE) {
             return EnrollmentResult.REJECTED_INACTIVE;
         }
@@ -66,12 +52,8 @@ public class RegistrationSystem {
     }
 
     public void withdraw(String studentId, String courseCode) {
-        if (!Validator.isValidStudentId(studentId)) {
-            throw new InvalidInputException("Invalid student ID: " + studentId);
-        }
-        if (!Validator.isValidCourseCode(courseCode)) {
-            throw new InvalidInputException("Invalid course code: " + courseCode);
-        }
+        checkStudentId(studentId);
+        checkCourseCode(courseCode);
         findStudent(studentId);
         Course course = findCourse(courseCode);
         Enrollment enrollment = enrollments.get(key(studentId, courseCode));
@@ -119,6 +101,18 @@ public class RegistrationSystem {
     }
 
     // ---- helpers ----
+
+    private void checkStudentId(String studentId) {
+        if (!Validator.isValidStudentId(studentId)) {
+            throw new InvalidInputException("Invalid student ID: " + studentId);
+        }
+    }
+
+    private void checkCourseCode(String courseCode) {
+        if (!Validator.isValidCourseCode(courseCode)) {
+            throw new InvalidInputException("Invalid course code: " + courseCode);
+        }
+    }
 
     private String key(String studentId, String courseCode) {
         return studentId + ":" + courseCode;
