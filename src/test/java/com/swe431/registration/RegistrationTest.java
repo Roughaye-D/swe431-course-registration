@@ -26,7 +26,7 @@ class RegistrationTest {
         system.addCourse(new Course(code, capacity, Set.of()));
     }
 
-    // ---------------- Member 1 (Roughaye): student ID and course code validation ----------------
+    // ---------------- Member 1 (Roughaye): student ID, course code and existence ----------------
 
     // A student ID with exactly 9 digits is valid.
     @Test
@@ -51,6 +51,20 @@ class RegistrationTest {
     @Test
     void invalidCourseCode() {
         assertFalse(Validator.isValidCourseCode("cs101"));
+    }
+
+    // A well-formed student ID that was never added does not exist.
+    @Test
+    void unknownStudentIsNotFound() {
+        addCourse("CS101", 5);
+        assertThrows(NotFoundException.class, () -> system.enroll("999999999", "CS101"));
+    }
+
+    // A well-formed course code that was never added does not exist.
+    @Test
+    void unknownCourseIsNotFound() {
+        addStudent("111111111");
+        assertThrows(NotFoundException.class, () -> system.enroll("111111111", "MATH999"));
     }
 
     // ---------------- Member 2 (Elif): enrollment eligibility and prerequisites ----------------
@@ -134,13 +148,14 @@ class RegistrationTest {
 
     // ---------------- Member 4 (Tabarak): course withdrawal ----------------
 
-    // An enrolled student can withdraw without an error.
+    // An enrolled student can withdraw, and their status becomes DROPPED.
     @Test
     void enrolledStudentCanWithdraw() {
         addCourse("CS101", 5);
         addStudent("111111111");
         system.enroll("111111111", "CS101");
-        assertDoesNotThrow(() -> system.withdraw("111111111", "CS101"));
+        system.withdraw("111111111", "CS101");
+        assertEquals(Optional.of(EnrollmentStatus.DROPPED), system.getEnrollmentStatus("111111111", "CS101"));
     }
 
     // A student who never enrolled cannot withdraw.
@@ -151,15 +166,15 @@ class RegistrationTest {
         assertThrows(NotEnrolledException.class, () -> system.withdraw("111111111", "CS101"));
     }
 
-    // After withdrawing, the status is DROPPED and the enrolled count goes down by one.
+    // Withdrawing frees exactly one seat: the enrolled count goes down by one.
     @Test
-    void withdrawalSetsDroppedAndFreesSeat() {
+    void withdrawalFreesOneSeat() {
         addCourse("CS101", 5);
         addStudent("111111111");
         system.enroll("111111111", "CS101");
         system.withdraw("111111111", "CS101");
-        assertEquals(Optional.of(EnrollmentStatus.DROPPED), system.getEnrollmentStatus("111111111", "CS101"));
         assertEquals(0, system.getEnrolledCount("CS101"));
+        assertEquals(5, system.getAvailableSeats("CS101"));
     }
 
     // A second withdrawal fails, and the count does not go below zero.
@@ -175,10 +190,8 @@ class RegistrationTest {
 
     // ---------------- Member 5 (Najwa): waitlist and promotion ----------------
 
-    // Capacity 1: student 1 is enrolled, students 2 and 3 wait. When student 1 withdraws,
-    // student 2 (the first in the queue) leaves the waitlist.
-    @Test
-    void firstWaitingStudentLeavesTheQueue() {
+    // Capacity 1: student 1 is enrolled, students 2 and 3 are waiting (2 first, then 3).
+    private void fillCourseAndQueueTwo() {
         addCourse("CS101", 1);
         addStudent("111111111");
         addStudent("222222222");
@@ -186,6 +199,12 @@ class RegistrationTest {
         system.enroll("111111111", "CS101");
         system.enroll("222222222", "CS101");
         system.enroll("333333333", "CS101");
+    }
+
+    // When student 1 withdraws, student 2 (the first in the queue) leaves the waitlist.
+    @Test
+    void firstWaitingStudentLeavesTheQueue() {
+        fillCourseAndQueueTwo();
         system.withdraw("111111111", "CS101");
         assertFalse(system.getWaitlist("CS101").contains("222222222"));
     }
@@ -193,13 +212,7 @@ class RegistrationTest {
     // Same situation: after student 2 is promoted, student 3 moves up to first place (first in, first out).
     @Test
     void nextStudentMovesUpToFirstPlace() {
-        addCourse("CS101", 1);
-        addStudent("111111111");
-        addStudent("222222222");
-        addStudent("333333333");
-        system.enroll("111111111", "CS101");
-        system.enroll("222222222", "CS101");
-        system.enroll("333333333", "CS101");
+        fillCourseAndQueueTwo();
         system.withdraw("111111111", "CS101");
         assertEquals(List.of("333333333"), system.getWaitlist("CS101"));
     }
@@ -207,11 +220,7 @@ class RegistrationTest {
     // The promoted student becomes ENROLLED and the freed seat is filled again (count back to capacity).
     @Test
     void promotedStudentIsEnrolledAndSeatIsFilled() {
-        addCourse("CS101", 1);
-        addStudent("111111111");
-        addStudent("222222222");
-        system.enroll("111111111", "CS101");
-        system.enroll("222222222", "CS101");
+        fillCourseAndQueueTwo();
         system.withdraw("111111111", "CS101");
         assertEquals(Optional.of(EnrollmentStatus.ENROLLED), system.getEnrollmentStatus("222222222", "CS101"));
         assertEquals(1, system.getEnrolledCount("CS101"));
