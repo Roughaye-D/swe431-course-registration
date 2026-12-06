@@ -6,6 +6,8 @@ import java.util.Map;
 import java.util.Optional;
 
 public class RegistrationSystem {
+    public static final int MAX_CREDITS = 18;
+
     private final Map<String, Student> students = new HashMap<>();
     private final Map<String, Course> courses = new HashMap<>();
     private final Map<String, Enrollment> enrollments = new HashMap<>();   // key: studentId + ":" + courseCode
@@ -26,7 +28,7 @@ public class RegistrationSystem {
         courses.put(course.getCode(), course);
     }
 
-    // Check order: format, existence, active, prerequisites, duplicate, seat available
+    // Check order: format, existence, active, prerequisites, credit limit, duplicate, seat available
     public EnrollmentResult enroll(String studentId, String courseCode) {
         checkStudentId(studentId);
         checkCourseCode(courseCode);
@@ -37,6 +39,9 @@ public class RegistrationSystem {
         }
         if (!student.getCompletedCourses().containsAll(course.getPrerequisites())) {
             return EnrollmentResult.REJECTED_PREREQUISITES;
+        }
+        if (getEnrolledCredits(studentId) + course.getCredits() > MAX_CREDITS) {
+            return EnrollmentResult.REJECTED_CREDIT_LIMIT;
         }
         if (hasActiveEnrollment(studentId, courseCode)) {
             return EnrollmentResult.REJECTED_DUPLICATE;
@@ -98,6 +103,19 @@ public class RegistrationSystem {
 
     public List<String> getWaitlist(String courseCode) {
         return findCourse(courseCode).getWaitlist();
+    }
+
+    // Total credits of the courses the student is enrolled in (waitlisted and dropped courses do not count).
+    public int getEnrolledCredits(String studentId) {
+        int total = 0;
+        for (Map.Entry<String, Enrollment> entry : enrollments.entrySet()) {
+            if (entry.getKey().startsWith(studentId + ":")
+                    && entry.getValue().getStatus() == EnrollmentStatus.ENROLLED) {
+                String courseCode = entry.getKey().substring(studentId.length() + 1);
+                total += courses.get(courseCode).getCredits();
+            }
+        }
+        return total;
     }
 
     // ---- helpers ----
