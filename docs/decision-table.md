@@ -24,15 +24,15 @@ The full table would have 32 combinations. The six rules cover all of them.
 
 # Control-flow graph of `enroll()`
 
-Picture: `CFG-enroll.svg`. The method has five decisions, so there are 5 + 1 = 6 independent paths.
+Picture: `CFG-enroll.svg`. Each circle is a block of code. B, D, F, H and J are the five decisions D1 to D5, and C, E, G and I are the four rejections. K is ENROLLED, L is WAITLISTED and M is the exit. The method has five decisions, so there are 5 + 1 = 6 independent paths.
 
 | Path | Nodes | Result | Test |
 |---|---|---|---|
-| P1 (normal case) | 1-2-4-6-8-10-11-13 | ENROLLED | `eligibleStudentIsEnrolled` |
-| P2 (flip D1) | 1-2-3-13 | REJECTED_INACTIVE | `inactiveStudentIsRejected` |
-| P3 (flip D2) | 1-2-4-5-13 | REJECTED_PREREQUISITES | `studentMissingOnePrerequisiteIsRejected` |
-| P4 (flip D3) | 1-2-4-6-7-13 | REJECTED_CREDIT_LIMIT | `studentOneCreditOverTheLimitIsRejected` |
-| P5 (flip D4) | 1-2-4-6-8-9-13 | REJECTED_DUPLICATE | `duplicateEnrollmentIsRefused` |
-| P6 (flip D5) | 1-2-4-6-8-10-12-13 | WAITLISTED | `fullCourseSendsStudentToWaitlist` |
+| P1 (normal case) | A-B-D-F-H-J-K-M | ENROLLED | `eligibleStudentIsEnrolled` |
+| P2 (flip D1) | A-B-C-M | REJECTED_INACTIVE | `inactiveStudentIsRejected` |
+| P3 (flip D2) | A-B-D-E-M | REJECTED_PREREQUISITES | `studentMissingOnePrerequisiteIsRejected` |
+| P4 (flip D3) | A-B-D-F-G-M | REJECTED_CREDIT_LIMIT | `studentOneCreditOverTheLimitIsRejected` |
+| P5 (flip D4) | A-B-D-F-H-I-M | REJECTED_DUPLICATE | `duplicateEnrollmentIsRefused` |
+| P6 (flip D5) | A-B-D-F-H-J-L-M | WAITLISTED | `fullCourseSendsStudentToWaitlist` |
 
 All six paths are feasible. Format and existence failures throw inside the helper calls and are covered by Roughaye's tests.
