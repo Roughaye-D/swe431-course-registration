@@ -92,7 +92,7 @@ class RegistrationTest {
         assertThrows(InvalidInputException.class, () -> addCourse("CS101", 5));
     }
 
-    // ---------------- Member 2 (Elif): enrollment eligibility and prerequisites ----------------
+    // ---------------- Member 2 (Elif): enrollment eligibility, prerequisites and credit limit ----------------
 
     // An active student enrolling in a course without prerequisites is accepted.
     @Test
@@ -126,6 +126,41 @@ class RegistrationTest {
         system.addStudent(new Student("111111111", StudentStatus.ACTIVE, Set.of("CS101")));
         assertEquals(EnrollmentResult.REJECTED_PREREQUISITES, system.enroll("111111111", "CS201"));
         assertEquals(0, system.getEnrolledCount("CS201"));
+    }
+
+    // Credit limit: a student may be enrolled in at most 18 credits. Here 15 + 3 = 18, exactly the limit, so it is accepted.
+    @Test
+    void studentReachingExactlyTheCreditLimitIsEnrolled() {
+        addStudent("111111111");
+        system.addCourse(new Course("CS101", 5, 15, Set.of()));
+        system.addCourse(new Course("CS102", 5, 3, Set.of()));
+        system.enroll("111111111", "CS101");
+        assertEquals(EnrollmentResult.ENROLLED, system.enroll("111111111", "CS102"));
+        assertEquals(18, system.getEnrolledCredits("111111111"));
+    }
+
+    // Boundary: 15 + 4 = 19 is one credit over the limit, so the student is rejected and nothing changes.
+    @Test
+    void studentOneCreditOverTheLimitIsRejected() {
+        addStudent("111111111");
+        system.addCourse(new Course("CS101", 5, 15, Set.of()));
+        system.addCourse(new Course("CS103", 5, 4, Set.of()));
+        system.enroll("111111111", "CS101");
+        assertEquals(EnrollmentResult.REJECTED_CREDIT_LIMIT, system.enroll("111111111", "CS103"));
+        assertEquals(Optional.empty(), system.getEnrollmentStatus("111111111", "CS103"));
+        assertEquals(15, system.getEnrolledCredits("111111111"));
+    }
+
+    // Withdrawing gives the credits back: after dropping the 15-credit course, an 18-credit course fits.
+    @Test
+    void withdrawingGivesCreditsBack() {
+        addStudent("111111111");
+        system.addCourse(new Course("CS101", 5, 15, Set.of()));
+        system.addCourse(new Course("CS104", 5, 18, Set.of()));
+        system.enroll("111111111", "CS101");
+        system.withdraw("111111111", "CS101");
+        assertEquals(0, system.getEnrolledCredits("111111111"));
+        assertEquals(EnrollmentResult.ENROLLED, system.enroll("111111111", "CS104"));
     }
 
     // ---------------- Member 3 (Rayan): course capacity and duplicate enrollment ----------------
