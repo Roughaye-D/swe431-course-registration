@@ -79,16 +79,16 @@ class RegistrationTest {
     // A well-formed course code that was never added does not exist.
     @Test
     void unknownCourseIsNotFound() {
-        addStudent("111111111");
-        assertThrows(NotFoundException.class, () -> system.enroll("111111111", "MATH999"));
+        addStudent("220513681");
+        assertThrows(NotFoundException.class, () -> system.enroll("220513681", "MATH999"));
     }
 
     // Adding the same student ID or the same course code a second time is refused.
     @Test
     void duplicateStudentOrCourseIsRefused() {
-        addStudent("111111111");
+        addStudent("220513681");
         addCourse("CS101", 5);
-        assertThrows(InvalidInputException.class, () -> addStudent("111111111"));
+        assertThrows(InvalidInputException.class, () -> addStudent("220513681"));
         assertThrows(InvalidInputException.class, () -> addCourse("CS101", 5));
     }
 
@@ -98,69 +98,69 @@ class RegistrationTest {
     @Test
     void eligibleStudentIsEnrolled() {
         addCourse("CS101", 5);
-        addStudent("111111111");
-        assertEquals(EnrollmentResult.ENROLLED, system.enroll("111111111", "CS101"));
+        addStudent("220513681");
+        assertEquals(EnrollmentResult.ENROLLED, system.enroll("220513681", "CS101"));
     }
 
     // An inactive student is rejected and nothing is recorded.
     @Test
     void inactiveStudentIsRejected() {
         addCourse("CS101", 5);
-        system.addStudent(new Student("111111111", StudentStatus.INACTIVE, Set.of()));
-        assertEquals(EnrollmentResult.REJECTED_INACTIVE, system.enroll("111111111", "CS101"));
-        assertEquals(Optional.empty(), system.getEnrollmentStatus("111111111", "CS101"));
+        system.addStudent(new Student("220513357", StudentStatus.INACTIVE, Set.of()));
+        assertEquals(EnrollmentResult.REJECTED_INACTIVE, system.enroll("220513357", "CS101"));
+        assertEquals(Optional.empty(), system.getEnrollmentStatus("220513357", "CS101"));
     }
 
     // Boundary: with two prerequisites, completing exactly both is enough.
     @Test
     void studentWithAllPrerequisitesIsEnrolled() {
         system.addCourse(new Course("CS201", 5, Set.of("CS101", "MATH101")));
-        system.addStudent(new Student("111111111", StudentStatus.ACTIVE, Set.of("CS101", "MATH101")));
-        assertEquals(EnrollmentResult.ENROLLED, system.enroll("111111111", "CS201"));
+        system.addStudent(new Student("220513681", StudentStatus.ACTIVE, Set.of("CS101", "MATH101")));
+        assertEquals(EnrollmentResult.ENROLLED, system.enroll("220513681", "CS201"));
     }
 
     // Boundary: completing one of the two prerequisites is one short of all, so the student is rejected.
     @Test
     void studentMissingOnePrerequisiteIsRejected() {
         system.addCourse(new Course("CS201", 5, Set.of("CS101", "MATH101")));
-        system.addStudent(new Student("111111111", StudentStatus.ACTIVE, Set.of("CS101")));
-        assertEquals(EnrollmentResult.REJECTED_PREREQUISITES, system.enroll("111111111", "CS201"));
+        system.addStudent(new Student("220513681", StudentStatus.ACTIVE, Set.of("CS101")));
+        assertEquals(EnrollmentResult.REJECTED_PREREQUISITES, system.enroll("220513681", "CS201"));
         assertEquals(0, system.getEnrolledCount("CS201"));
     }
 
     // Credit limit: a student may be enrolled in at most 18 credits. Here 15 + 3 = 18, exactly the limit, so it is accepted.
     @Test
     void studentReachingExactlyTheCreditLimitIsEnrolled() {
-        addStudent("111111111");
+        addStudent("220513681");
         system.addCourse(new Course("CS101", 5, 15, Set.of()));
         system.addCourse(new Course("CS102", 5, 3, Set.of()));
-        system.enroll("111111111", "CS101");
-        assertEquals(EnrollmentResult.ENROLLED, system.enroll("111111111", "CS102"));
-        assertEquals(18, system.getEnrolledCredits("111111111"));
+        system.enroll("220513681", "CS101");
+        assertEquals(EnrollmentResult.ENROLLED, system.enroll("220513681", "CS102"));
+        assertEquals(18, system.getEnrolledCredits("220513681"));
     }
 
     // Boundary: 15 + 4 = 19 is one credit over the limit, so the student is rejected and nothing changes.
     @Test
     void studentOneCreditOverTheLimitIsRejected() {
-        addStudent("111111111");
+        addStudent("220513681");
         system.addCourse(new Course("CS101", 5, 15, Set.of()));
         system.addCourse(new Course("CS103", 5, 4, Set.of()));
-        system.enroll("111111111", "CS101");
-        assertEquals(EnrollmentResult.REJECTED_CREDIT_LIMIT, system.enroll("111111111", "CS103"));
-        assertEquals(Optional.empty(), system.getEnrollmentStatus("111111111", "CS103"));
-        assertEquals(15, system.getEnrolledCredits("111111111"));
+        system.enroll("220513681", "CS101");
+        assertEquals(EnrollmentResult.REJECTED_CREDIT_LIMIT, system.enroll("220513681", "CS103"));
+        assertEquals(Optional.empty(), system.getEnrollmentStatus("220513681", "CS103"));
+        assertEquals(15, system.getEnrolledCredits("220513681"));
     }
 
     // Withdrawing gives the credits back: after dropping the 15-credit course, an 18-credit course fits.
     @Test
     void withdrawingGivesCreditsBack() {
-        addStudent("111111111");
+        addStudent("220513681");
         system.addCourse(new Course("CS101", 5, 15, Set.of()));
         system.addCourse(new Course("CS104", 5, 18, Set.of()));
-        system.enroll("111111111", "CS101");
-        system.withdraw("111111111", "CS101");
-        assertEquals(0, system.getEnrolledCredits("111111111"));
-        assertEquals(EnrollmentResult.ENROLLED, system.enroll("111111111", "CS104"));
+        system.enroll("220513681", "CS101");
+        system.withdraw("220513681", "CS101");
+        assertEquals(0, system.getEnrolledCredits("220513681"));
+        assertEquals(EnrollmentResult.ENROLLED, system.enroll("220513681", "CS104"));
     }
 
     // ---------------- Member 3 (Rayan): course capacity and duplicate enrollment ----------------
@@ -169,8 +169,8 @@ class RegistrationTest {
     @Test
     void lastFreeSeatEnrollsStudent() {
         addCourse("CS101", 1);
-        addStudent("111111111");
-        assertEquals(EnrollmentResult.ENROLLED, system.enroll("111111111", "CS101"));
+        addStudent("220513681");
+        assertEquals(EnrollmentResult.ENROLLED, system.enroll("220513681", "CS101"));
         assertEquals(0, system.getAvailableSeats("CS101"));
     }
 
@@ -178,21 +178,21 @@ class RegistrationTest {
     @Test
     void fullCourseSendsStudentToWaitlist() {
         addCourse("CS101", 1);
-        addStudent("111111111");
-        addStudent("222222222");
-        system.enroll("111111111", "CS101");
-        assertEquals(EnrollmentResult.WAITLISTED, system.enroll("222222222", "CS101"));
+        addStudent("220513681");
+        addStudent("230513303");
+        system.enroll("220513681", "CS101");
+        assertEquals(EnrollmentResult.WAITLISTED, system.enroll("230513303", "CS101"));
         assertEquals(1, system.getEnrolledCount("CS101"));
-        assertEquals(List.of("222222222"), system.getWaitlist("CS101"));
+        assertEquals(List.of("230513303"), system.getWaitlist("CS101"));
     }
 
     // A student who is already enrolled cannot enroll again, and no second seat is used.
     @Test
     void duplicateEnrollmentIsRefused() {
         addCourse("CS101", 5);
-        addStudent("111111111");
-        system.enroll("111111111", "CS101");
-        assertEquals(EnrollmentResult.REJECTED_DUPLICATE, system.enroll("111111111", "CS101"));
+        addStudent("220513681");
+        system.enroll("220513681", "CS101");
+        assertEquals(EnrollmentResult.REJECTED_DUPLICATE, system.enroll("220513681", "CS101"));
         assertEquals(1, system.getEnrolledCount("CS101"));
     }
 
@@ -200,10 +200,10 @@ class RegistrationTest {
     @Test
     void firstEnrollmentGoesThrough() {
         addCourse("CS101", 5);
-        addStudent("111111111");
-        assertEquals(Optional.empty(), system.getEnrollmentStatus("111111111", "CS101"));
-        system.enroll("111111111", "CS101");
-        assertEquals(Optional.of(EnrollmentStatus.ENROLLED), system.getEnrollmentStatus("111111111", "CS101"));
+        addStudent("220513681");
+        assertEquals(Optional.empty(), system.getEnrollmentStatus("220513681", "CS101"));
+        system.enroll("220513681", "CS101");
+        assertEquals(Optional.of(EnrollmentStatus.ENROLLED), system.getEnrollmentStatus("220513681", "CS101"));
     }
 
     // ---------------- Member 4 (Tabarak): course withdrawal ----------------
@@ -212,27 +212,27 @@ class RegistrationTest {
     @Test
     void enrolledStudentCanWithdraw() {
         addCourse("CS101", 5);
-        addStudent("111111111");
-        system.enroll("111111111", "CS101");
-        system.withdraw("111111111", "CS101");
-        assertEquals(Optional.of(EnrollmentStatus.DROPPED), system.getEnrollmentStatus("111111111", "CS101"));
+        addStudent("220513681");
+        system.enroll("220513681", "CS101");
+        system.withdraw("220513681", "CS101");
+        assertEquals(Optional.of(EnrollmentStatus.DROPPED), system.getEnrollmentStatus("220513681", "CS101"));
     }
 
     // A student who never enrolled cannot withdraw.
     @Test
     void studentWhoNeverEnrolledIsRefused() {
         addCourse("CS101", 5);
-        addStudent("111111111");
-        assertThrows(NotEnrolledException.class, () -> system.withdraw("111111111", "CS101"));
+        addStudent("220513681");
+        assertThrows(NotEnrolledException.class, () -> system.withdraw("220513681", "CS101"));
     }
 
     // Withdrawing frees exactly one seat: the enrolled count goes down by one.
     @Test
     void withdrawalFreesOneSeat() {
         addCourse("CS101", 5);
-        addStudent("111111111");
-        system.enroll("111111111", "CS101");
-        system.withdraw("111111111", "CS101");
+        addStudent("220513681");
+        system.enroll("220513681", "CS101");
+        system.withdraw("220513681", "CS101");
         assertEquals(0, system.getEnrolledCount("CS101"));
         assertEquals(5, system.getAvailableSeats("CS101"));
     }
@@ -241,10 +241,10 @@ class RegistrationTest {
     @Test
     void secondWithdrawalFails() {
         addCourse("CS101", 5);
-        addStudent("111111111");
-        system.enroll("111111111", "CS101");
-        system.withdraw("111111111", "CS101");
-        assertThrows(NotEnrolledException.class, () -> system.withdraw("111111111", "CS101"));
+        addStudent("220513681");
+        system.enroll("220513681", "CS101");
+        system.withdraw("220513681", "CS101");
+        assertThrows(NotEnrolledException.class, () -> system.withdraw("220513681", "CS101"));
         assertEquals(0, system.getEnrolledCount("CS101"));
     }
 
@@ -253,36 +253,36 @@ class RegistrationTest {
     // Capacity 1: student 1 is enrolled, students 2 and 3 are waiting (2 first, then 3).
     private void fillCourseAndQueueTwo() {
         addCourse("CS101", 1);
-        addStudent("111111111");
-        addStudent("222222222");
-        addStudent("333333333");
-        system.enroll("111111111", "CS101");
-        system.enroll("222222222", "CS101");
-        system.enroll("333333333", "CS101");
+        addStudent("220513681");
+        addStudent("230513303");
+        addStudent("230513090");
+        system.enroll("220513681", "CS101");
+        system.enroll("230513303", "CS101");
+        system.enroll("230513090", "CS101");
     }
 
     // When student 1 withdraws, student 2 (the first in the queue) leaves the waitlist.
     @Test
     void firstWaitingStudentLeavesTheQueue() {
         fillCourseAndQueueTwo();
-        system.withdraw("111111111", "CS101");
-        assertFalse(system.getWaitlist("CS101").contains("222222222"));
+        system.withdraw("220513681", "CS101");
+        assertFalse(system.getWaitlist("CS101").contains("230513303"));
     }
 
     // Same situation: after student 2 is promoted, student 3 moves up to first place (first in, first out).
     @Test
     void nextStudentMovesUpToFirstPlace() {
         fillCourseAndQueueTwo();
-        system.withdraw("111111111", "CS101");
-        assertEquals(List.of("333333333"), system.getWaitlist("CS101"));
+        system.withdraw("220513681", "CS101");
+        assertEquals(List.of("230513090"), system.getWaitlist("CS101"));
     }
 
     // The promoted student becomes ENROLLED and the freed seat is filled again (count back to capacity).
     @Test
     void promotedStudentIsEnrolledAndSeatIsFilled() {
         fillCourseAndQueueTwo();
-        system.withdraw("111111111", "CS101");
-        assertEquals(Optional.of(EnrollmentStatus.ENROLLED), system.getEnrollmentStatus("222222222", "CS101"));
+        system.withdraw("220513681", "CS101");
+        assertEquals(Optional.of(EnrollmentStatus.ENROLLED), system.getEnrollmentStatus("230513303", "CS101"));
         assertEquals(1, system.getEnrolledCount("CS101"));
         assertEquals(0, system.getAvailableSeats("CS101"));
     }
@@ -291,9 +291,9 @@ class RegistrationTest {
     @Test
     void emptyWaitlistLeavesSeatOpen() {
         addCourse("CS101", 1);
-        addStudent("111111111");
-        system.enroll("111111111", "CS101");
-        system.withdraw("111111111", "CS101");
+        addStudent("220513681");
+        system.enroll("220513681", "CS101");
+        system.withdraw("220513681", "CS101");
         assertEquals(Optional.empty(), system.promoteNext("CS101"));
         assertEquals(1, system.getAvailableSeats("CS101"));
     }
@@ -303,6 +303,6 @@ class RegistrationTest {
     void fullCourseDoesNotPromoteAnyone() {
         fillCourseAndQueueTwo();
         assertEquals(Optional.empty(), system.promoteNext("CS101"));
-        assertEquals(List.of("222222222", "333333333"), system.getWaitlist("CS101"));
+        assertEquals(List.of("230513303", "230513090"), system.getWaitlist("CS101"));
     }
 }
