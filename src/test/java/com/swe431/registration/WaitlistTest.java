@@ -8,7 +8,7 @@ import java.util.Set;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-// Najwa: waitlist and promotion.
+// Najva: waitlist and promotion.
 class WaitlistTest {
     private RegistrationSystem system;
 
