@@ -21,7 +21,7 @@ Students register for courses. The system checks the student ID and course code,
 mvn test
 ```
 
-Maven compiles the code and runs the whole JUnit suite. At the end it should report 32 tests run with 0 failures.
+Maven compiles the code and runs the whole JUnit suite. At the end it should report 33 tests run with 0 failures.
 
 ## Coverage report
 
@@ -55,4 +55,4 @@ Things the tests do not cover:
 - A student who dropped a course can register for it again.
 - A student on the waitlist cannot withdraw (only an enrolled student can).
 - A student promoted from the waitlist is not checked against the credit limit again.
-- A badly formatted ID or course code passed straight to `enroll()` is rejected, but the tests check the format through `Validator` only.
+- A badly formatted course code passed straight to `enroll()` is rejected, but only a bad student ID is tested there.
