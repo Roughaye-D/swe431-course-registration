@@ -50,6 +50,8 @@ To run one member's tests only, give the class name, for example:
 mvn test -Dtest=WaitlistTest
 ```
 
+On Windows, the `run` folder has one file per member, for example `Najwa - WaitlistTest.bat`. Double-click it to run only that member's tests.
+
 ## Known limits
 
 Things the tests do not cover:
