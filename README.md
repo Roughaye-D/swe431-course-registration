@@ -30,19 +30,25 @@ Maven compiles the code and runs the whole JUnit suite. At the end it should rep
 ## Project layout
 
 - `src/main/java/com/swe431/registration/` - the system (`RegistrationSystem`, `Validator`, `Student`, `Course`, and the small helper classes)
-- `src/test/java/com/swe431/registration/RegistrationTest.java` - all JUnit tests, in one section per member
+- `src/test/java/com/swe431/registration/` - the JUnit tests, one test class per member (see below)
 - `docs/decision-table.md` - the enrollment decision table, and the basis paths of `enroll()` mapped to tests
 - `docs/CFG-enroll.svg` - the control-flow graph of `enroll()`
 
-## Test sections
+## Test classes
 
-| Member | Area |
-|---|---|
-| 1 Roughaye | Student ID and course code validation |
-| 2 Elif | Enrollment eligibility, prerequisites and credit limit |
-| 3 Rayan | Course capacity and duplicate enrollment |
-| 4 Tabarak | Course withdrawal |
-| 5 Najwa | Waitlist and promotion |
+| Member | Test class | Area |
+|---|---|---|
+| 1 Roughaye | `InputValidationTest` | Student ID and course code validation |
+| 2 Elif | `EligibilityTest` | Enrollment eligibility, prerequisites and credit limit |
+| 3 Rayan | `CapacityTest` | Course capacity and duplicate enrollment |
+| 4 Tabarak | `WithdrawalTest` | Course withdrawal |
+| 5 Najwa | `WaitlistTest` | Waitlist and promotion |
+
+To run one member's tests only, give the class name, for example:
+
+```
+mvn test -Dtest=WaitlistTest
+```
 
 ## Known limits
 
