@@ -31,8 +31,6 @@ Maven compiles the code and runs the whole JUnit suite. At the end it should rep
 
 - `src/main/java/com/swe431/registration/` - the system (`RegistrationSystem`, `Validator`, `Student`, `Course`, and the small helper classes)
 - `src/test/java/com/swe431/registration/` - the JUnit tests, one test class per member (see below)
-- `docs/decision-table.md` - the enrollment decision table, and the basis paths of `enroll()` mapped to tests
-- `docs/CFG-enroll.svg` - the control-flow graph of `enroll()`
 
 ## Test classes
 
