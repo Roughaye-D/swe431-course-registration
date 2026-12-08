@@ -66,6 +66,13 @@ class InputValidationTest {
         assertTrue(Validator.isValidCourseCode("ABCD101"));
     }
 
+    // A badly formatted student ID passed straight to enroll() is refused before anything else is checked.
+    @Test
+    void badlyFormattedIdIsRefusedByEnroll() {
+        addCourse("CS101", 5);
+        assertThrows(InvalidInputException.class, () -> system.enroll("12345678", "CS101"));
+    }
+
     // A well-formed student ID that was never added does not exist.
     @Test
     void unknownStudentIsNotFound() {
