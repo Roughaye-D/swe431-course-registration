@@ -40,7 +40,7 @@ Maven compiles the code and runs the whole JUnit suite. At the end it should rep
 | 2 Elif | `EligibilityTest` | Enrollment eligibility, prerequisites and credit limit |
 | 3 Rayan | `CapacityTest` | Course capacity and duplicate enrollment |
 | 4 Tabarak | `WithdrawalTest` | Course withdrawal |
-| 5 Najwa | `WaitlistTest` | Waitlist and promotion |
+| 5 Najva | `WaitlistTest` | Waitlist and promotion |
 
 To run one member's tests only, give the class name, for example:
 
