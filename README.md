@@ -13,7 +13,7 @@ Students register for courses. The system checks the student ID and course code,
 
 ## How to run
 
-1. Download the project from GitHub (Code, then Download ZIP) and unzip it.
+1. Unzip the project folder.
 2. Open a terminal in the project folder, the one that contains `pom.xml`.
 3. Run:
 
